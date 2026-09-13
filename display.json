@@ -1,0 +1,13 @@
+{
+  "id": "SCANALIZER_Extractor_OCR",
+  "name": "OCR Text Extractor",
+  "icon": "\ud83d\udd0d",
+  "group": "Scanalyzer",
+  "subGroup": "1 \u00b7 Scan",
+  "stage": "10",
+  "kind": "extractor",
+  "class": "execution",
+  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Optical Character Recognition engine for text extraction from scanned technical docs.",
+  "topic": "APK.audio/Gui/Display/SCANALIZER_Extractor_OCR",
+  "autostart": false
+}
