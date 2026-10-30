@@ -51,3 +51,7 @@ Without `easyocr` installed it still writes every sidecar, with an empty `ocr_te
 6. **Silence has a name.** "Nothing read" is the constant `NO_TEXT`, so callers can tell it from a reading (`ocr.rs`).
 
 Against doctrine: `ocr.ts` gives the Rust engine a fixed confidence of 85 and lets it win an angle on word count, so the shape-only `I/A/E/O/-` skeleton can outrank Tesseract and its tokens enter the vocabulary — a substitute value where *Refusal over fabrication* asks for none. The sidecar's banner prints "Multi-Core Processing" although it is deliberately single-threaded.
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
