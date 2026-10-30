@@ -2,6 +2,8 @@
 
 > 🔍 **OCR Text Extractor** — Scanalyzer's text-from-images pieces (browser Tesseract, a Rust glyph pass, and the EasyOCR batch sidecar), kept as their own repository in the APK.audio Softapps suite.
 
+📚 **Wiki:** [Documentation/README.md](Documentation/README.md) — [principles](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md), [architecture](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md), [delivery](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md).
+
 ---
 
 ## 🧩 Architectural Role
