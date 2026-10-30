@@ -16,7 +16,7 @@ Three source files, no build file. They mirror files inside **Scanalyzer.Like.au
 
 | File | Runs from | What it does |
 |---|---|---|
-| `ocr.ts` | `Web_Front/src/ocr.ts` (the Scanalyzer copy imports `escapeHTML` from `./lib/html`; this one still defines it inline — otherwise the same) | `runOCR(file, container)`: rotates the image to 0°, 90°, 180° and 270° and, at each angle, runs three engines in parallel — Tesseract.js `eng` with page-segmentation mode 11 (sparse) and mode 3 (auto block), and the Rust pass via `POST /api/ocr`. The engine with the most words wins the angle; the unique words of all three are merged into one vocabulary; results draw as bounding boxes over the rotated image. |
+| `ocr.ts` | `Web_Front/src/ocr.ts` (the Scanalyzer copy imports `escapeHTML` from `./lib/html`; this one still defines it inline — otherwise the same) | `runOCR(file, container)`: rotates the image to 0°, 90°, 180° and 270° and, at each angle, runs three engines in parallel — Tesseract.js `eng` with page-segmentation mode 11 (sparse) and mode 3 (auto block), and the Rust pass via `POST /api/ocr`. Of the two Tesseract engines, the one with more words (ties to higher confidence) wins the angle; their unique words are merged into one vocabulary; results draw as bounding boxes over the rotated image. The Rust pass is shown beside them as a layout count with `confidence: null` and `layoutOnly: true` — it can neither win an angle nor add its shape-label tokens to the vocabulary. |
 | `ocr.rs` | `graphics_suite_rs/src/ocr.rs` | `OcrEngine::process_image(img)`: Otsu binarisation, connected-component boxes for dark glyphs, ordered into lines and words. Each glyph is labelled by its shape alone — `I` (tall), `-` (wide), `O`/`A`/`E` by ink density — so `extracted_text` is a layout skeleton, not recognised text. Returns the named sentinel `NO_TEXT` ("No OCR text detected") when it finds nothing. |
 | `ocr_sidecar.py` | `PROCESSORS.sidecar_tools/ocr_sidecar.py` (byte-identical) | Batch CLI: walks a folder for `.jpg .jpeg .png .bmp .webp .tif .tiff` and writes `<image>.ocr.json` beside each (`filename`, `relative_path`, `width`, `height`, `format`, `is_manual`, `special_flag: MANUAL_DOCUMENT` when the name contains "manual", `ocr_text`). Uses one EasyOCR English reader, CPU, single-threaded. Skips images whose sidecar is newer. |
 
@@ -24,9 +24,10 @@ Three source files, no build file. They mirror files inside **Scanalyzer.Like.au
 
 ```bash
 python3 ocr_sidecar.py <TARGET_DIR>      # no default target; needs Pillow, easyocr optional
+python3 ocr_sidecar.py --help
 ```
 
-Without `easyocr` installed it still writes every sidecar, with an empty `ocr_text`. There is no `--help`: any first argument is taken as the target directory.
+Without `easyocr` installed it still writes every sidecar, with an empty `ocr_text`. A missing argument exits 2 with usage; a target that is not a directory exits 1.
 
 ### Where the Rust pass is reached
 `apkaudio_graphics_suite` (Scanalyzer's local server, default `127.0.0.1:26303`): `POST /api/ocr` with image bytes, or `apkaudio_graphics_suite ocr --image <file>`. `CAPTURE.Image`'s title-block reader also calls it. `cargo check` of `graphics_suite_rs` passes with this file.
@@ -50,7 +51,7 @@ Without `easyocr` installed it still writes every sidecar, with an empty `ocr_te
 5. **Orientation is searched, not assumed.** Every image is read at four rotations and the best angle is kept (`ocr.ts` `runOCR`).
 6. **Silence has a name.** "Nothing read" is the constant `NO_TEXT`, so callers can tell it from a reading (`ocr.rs`).
 
-Against doctrine: `ocr.ts` gives the Rust engine a fixed confidence of 85 and lets it win an angle on word count, so the shape-only `I/A/E/O/-` skeleton can outrank Tesseract and its tokens enter the vocabulary — a substitute value where *Refusal over fabrication* asks for none. The sidecar's banner prints "Multi-Core Processing" although it is deliberately single-threaded.
+7. **No invented confidence.** The Rust layout pass reports `confidence: null`, never a stand-in number, and is kept out of the winner and the vocabulary (`ocr.ts` `runEngine3Rust`, `MeasuredResult`).
 
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
