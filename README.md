@@ -18,7 +18,7 @@ Three source files, no build file. They mirror files inside **Scanalyzer.Like.au
 
 | File | Runs from | What it does |
 |---|---|---|
-| `ocr.ts` | `Web_Front/src/ocr.ts` (the Scanalyzer copy imports `escapeHTML` from `./lib/html`; this one still defines it inline — otherwise the same) | `runOCR(file, container)`: rotates the image to 0°, 90°, 180° and 270° and, at each angle, runs three engines in parallel — Tesseract.js `eng` with page-segmentation mode 11 (sparse) and mode 3 (auto block), and the Rust pass via `POST /api/ocr`. Of the two Tesseract engines, the one with more words (ties to higher confidence) wins the angle; their unique words are merged into one vocabulary; results draw as bounding boxes over the rotated image. The Rust pass is shown beside them as a layout count with `confidence: null` and `layoutOnly: true` — it can neither win an angle nor add its shape-label tokens to the vocabulary. |
+| `ocr.ts` | `Web_Front/src/ocr.ts` (byte-identical) | `runOCR(file, container)`: rotates the image to 0°, 90°, 180° and 270° and, at each angle, runs three engines in parallel — Tesseract.js `eng` with page-segmentation mode 11 (sparse) and mode 3 (auto block), and the Rust pass via `POST /api/ocr`. Of the two Tesseract engines, the one with more words (ties to higher confidence) wins the angle; their unique words are merged into one vocabulary; results draw as bounding boxes over the rotated image. The Rust pass is shown beside them as a layout count with `confidence: null` and `layoutOnly: true` — it can neither win an angle nor add its shape-label tokens to the vocabulary. |
 | `ocr.rs` | `graphics_suite_rs/src/ocr.rs` | `OcrEngine::process_image(img)`: Otsu binarisation, connected-component boxes for dark glyphs, ordered into lines and words. Each glyph is labelled by its shape alone — `I` (tall), `-` (wide), `O`/`A`/`E` by ink density — so `extracted_text` is a layout skeleton, not recognised text. Returns the named sentinel `NO_TEXT` ("No OCR text detected") when it finds nothing. |
 | `ocr_sidecar.py` | `PROCESSORS.sidecar_tools/ocr_sidecar.py` (byte-identical) | Batch CLI: walks a folder for `.jpg .jpeg .png .bmp .webp .tif .tiff` and writes `<image>.ocr.json` beside each (`filename`, `relative_path`, `width`, `height`, `format`, `is_manual`, `special_flag: MANUAL_DOCUMENT` when the name contains "manual", `ocr_text`). Uses one EasyOCR English reader, CPU, single-threaded. Skips images whose sidecar is newer. |
 
@@ -41,7 +41,7 @@ Without `easyocr` installed it still writes every sidecar, with an empty `ocr_te
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: none of its own (no `app` key in `display.json`); the OCR tab lives in Scanalyzer.Like.audio.
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.OCR
-* **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.OCR` (symlink). To change behaviour, edit the Scanalyzer copies.
+* **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.OCR` (symlink). To change behaviour, edit the Scanalyzer copies, then run `python3 01_CAPTURES/sync_copies.py --write` there (the root `scanalyzer.yml` runs `--check`).
 
 ---
 

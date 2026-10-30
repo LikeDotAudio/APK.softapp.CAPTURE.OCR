@@ -8,7 +8,7 @@ How to use it and how it works inside. Three source files, no build file of its 
 
 | File here | Runs as | Entry point |
 |---|---|---|
-| `ocr.ts` | `Web_Front/src/ocr.ts` (differs only: that copy imports `escapeHTML` from `./lib/html`) | `runOCR(fileItem, container)` |
+| `ocr.ts` | `Web_Front/src/ocr.ts` (identical) | `runOCR(fileItem, container)` |
 | `ocr.rs` | `graphics_suite_rs/src/ocr.rs` (identical) | `OcrEngine::process_image(img)` |
 | `ocr_sidecar.py` | `PROCESSORS.sidecar_tools/ocr_sidecar.py` (identical) | `main()` → `run_relentless_ocr(dir)` |
 | `display.json` | read by the OS app walker | topic `APK.audio/Gui/Display/SCANALIZER_Extractor_OCR`, no `app` key |
