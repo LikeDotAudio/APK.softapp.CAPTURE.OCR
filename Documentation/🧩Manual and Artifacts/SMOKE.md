@@ -12,4 +12,4 @@ Is `CAPTURE.OCR` deployed? Written by `.apk.scripts/smoke.py` from the module's 
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/CAPTURE/CAPTURE.OCR`
 
-<!-- smoke:sig 55f784531f05 since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig c3da59f04bf7 since 2026-10-30 12:51 EDT -->
