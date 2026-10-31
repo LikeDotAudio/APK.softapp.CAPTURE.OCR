@@ -26,10 +26,9 @@ Nothing here publishes on the bus; the dead `topic` this manifest used to declar
 The tool runs as a job on the bus in **Worker-GRAPHICS_SUITE** (POD.workers; stack `SCANALYZER.Like.audio/graphics_suite_rs/Docker/`): publish `{"job_id": "…", "op": "ocr", "content_b64": "<image bytes>"}` to `APK.audio/System/Protocols/graphics_suite/outgoing/job` and read the `OcrResult` the CLI's `ocr` prints under the same `job_id` on `…/graphics_suite/incoming/result`.
 
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.OCR
-* **Also linked as**: The Scanalyzer repo still links this folder in as the symlink `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.OCR`. That link is Scanalyzer's to remove (handoff filed 2026-10-30); nothing in this repo depends on it.
 
 ## End state (decided 2026-10-30)
-This repo stays as a **launcher alias**: one `display.json` with a `route` into the OS Scanalyzer window, plus this wiki. It is not archived — the tile keeps its place in Scanalyzer `1 · Scan` and the history of the retired copies stays reachable. Moving the folder means nothing to any other repo once Scanalyzer drops its `01_CAPTURES` symlink.
+This repo stays as a **launcher alias**: one `display.json` with a `route` into the OS Scanalyzer window, plus this wiki. It is not archived — the tile keeps its place in Scanalyzer `1 · Scan` and the history of the retired copies stays reachable. No other repo links to this folder's path (Scanalyzer's `01_CAPTURES` symlink was removed 2026-10-30, SCANALYZER 1dc4f43).
 
 ## 📚 Documentation
 The wiki — principles, architecture, delivery — starts at [Documentation/README.md](Documentation/README.md).
