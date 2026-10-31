@@ -22,6 +22,9 @@ Until 2026-10-30 this repository held byte-identical copies of Scanalyzer source
 
 `display.json` declares topic `APK.audio/Gui/Display/SCANALIZER_Extractor_OCR`; nothing here publishes on the bus.
 
+### On the bench
+The tool runs as a job on the bus in **Worker-GRAPHICS_SUITE** (POD.workers; stack `SCANALYZER.Like.audio/graphics_suite_rs/Docker/`): publish `{"job_id": "…", "op": "ocr", "content_b64": "<image bytes>"}` to `APK.audio/System/Protocols/graphics_suite/outgoing/job` and read the `OcrResult` the CLI's `ocr` prints under the same `job_id` on `…/graphics_suite/incoming/result`.
+
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.CAPTURE.OCR
 * **Also linked as**: `SCANALYZER.Like.audio/01_CAPTURES/CAPTURE.OCR` (symlink to this folder).
 
