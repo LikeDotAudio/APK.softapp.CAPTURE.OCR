@@ -1,13 +1,12 @@
 {
   "id": "SCANALIZER_Extractor_OCR",
-  "name": "OCR Text Extractor",
-  "icon": "\ud83d\udd0d",
+  "name": "OCR Text Extractor (opens Scanalyzer)",
+  "icon": "🔍",
   "group": "Scanalyzer",
-  "subGroup": "1 \u00b7 Scan",
+  "subGroup": "1 · Scan",
   "stage": "10",
-  "kind": "extractor",
   "class": "execution",
-  "description": "EXECUTION: DEVICE UNDER TEST \u2014 Optical Character Recognition engine for text extraction from scanned technical docs.",
-  "topic": "APK.audio/Gui/Display/SCANALIZER_Extractor_OCR",
+  "route": "#/scanalyzer",
+  "description": "A launcher entry for the OS Scanalyzer window (APK:OS/Scanalyzer, route #/scanalyzer): the OCR that runs in its file inspector, its Libraries modal and the Worker-GRAPHICS_SUITE `ocr` job. The code lives only in SCANALYZER.Like.audio; this folder holds no page and publishes nothing of its own (PLAN-3415.01 launcher pointer).",
   "autostart": false
 }

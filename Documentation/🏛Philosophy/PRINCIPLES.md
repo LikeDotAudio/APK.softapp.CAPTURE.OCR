@@ -9,4 +9,4 @@ Ecosystem rules live in the APK.audio root's `Documentation/🏛Philosophy/` (So
 The principles of the code itself are kept where the code is: `SCANALYZER_SUITE/SCANALYZER.Like.audio/` (its own wiki).
 
 ## Where it falls short
-- Soft Apps Law 1: `display.json` declares a display with no `app` — the folder is not an entry point. Whether a manifest-only folder should exist at all is the owner's call (LOOSE-softapps-12-softapp-folders).
+Nothing open in this repo. Soft Apps Law 1 (a folder is an entry point) is met the launcher-pointer way (PLAN-3415.01): `display.json` carries `"route": "#/scanalyzer"`, so the tile opens the OS window that runs the code rather than an empty folder. A manifest names only live endpoints — no `topic` nothing publishes.
