@@ -6,12 +6,17 @@
 
 ---
 
+## Reading serials, MACs and asset tags off photos → SPOG's ⌕ OCR panel
+The interactive importer is **not here and not in Scanalyzer**: it is the **⌕ OCR** panel in the SPOG console's seat MENU (`PODS/POD.THIN/WEB.SPOG/src/ui/ocr/`, ROAD-3475), beside ▦ SCAN. It takes photos (many at once) or a `.zip` of them (opened in memory: images only, size/count limits, no path escapes), reads them with a **self-hosted** Tesseract.js 7.0.0 (worker, core wasm and English data served by SPOG from `ocr/…`, loaded only when the first photo is read — no CDN, nothing uploaded), draws the word boxes over the photo (arrow keys move between them by geometry, Enter corrects one), and offers the serial / MAC / asset tag the text carries. **+ ATTACH** and **ADD ALL** write them onto a device card through SCAN's Fill (draft + reversible Captain's Log entry; refuses discovered devices and values another unit holds). **EXPORT FROM PROJECT** writes every recorded serial / asset tag / MAC back out as a printable sheet of QR labels SCAN reads back.
+
+This tile was **not** turned into a second standalone copy of that importer: it would need its own build of the same ~7 MB engine and its own netlist to attach to, and a copy is exactly what this repo retired. It stays the launcher alias below.
+
 ## Where the code is
 Until 2026-10-30 this repository held byte-identical copies of Scanalyzer source with no build of its own, kept in step by a sync script; copies drifted twice (`ocr.ts`, `svgConverter.ts`). The copies were removed (LOOSE-capture-capture-document). Edit, build and test the originals — paths under `PODS/POD.THIN/Softapps/`:
 
 | Was here | Lives at | How it runs |
 |---|---|---|
-| `ocr.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/ocr.rs`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/src/ocr.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
+| `ocr.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
 | `ocr.ts` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/ocr.ts`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/ocr.ts) | bundled into the Scanalyzer web app (`npm run build` in `Web_Front`) |
 | `ocr_sidecar.py` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/ocr_sidecar.py`](../../SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/ocr_sidecar.py) | run as a batch CLI from `PROCESSORS.sidecar_tools/` |
 
