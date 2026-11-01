@@ -16,3 +16,6 @@ Repository: `https://github.com/LikeDotAudio/APK.softapp.CAPTURE.OCR`
 - **Dead topic removed** — `APK.audio/Gui/Display/SCANALIZER_Extractor_OCR` dropped from `display.json`; a monorepo grep found no subscriber or other reference. README/ARCHITECTURE updated.
 - **End state decided** — kept as a launcher alias (reversible; not archived), recorded in README and ARCHITECTURE "End state"; the Scanalyzer `01_CAPTURES` symlink is named there as Scanalyzer's to drop (handoff filed to SCANALYZER.Like.audio).
 - **No inbound symlink** (final round) — SCANALYZER.Like.audio removed `01_CAPTURES/CAPTURE.OCR` (handoff done, SCANALYZER 1dc4f43); README/ARCHITECTURE no longer mention it and nothing outside this repo depends on its path.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
