@@ -1,5 +1,11 @@
 # Delivery — CAPTURE.OCR
 
+## Delivered 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- ARCHITECTURE: the Scanalyzer Web_Front sources this page linked were retired (5532d3c) — named, not linked (`ae5e83f`)
+
 ## Build and test
 None in this repo: no build file, no tests, no CI, and no source. The code is built and tested in `SCANALYZER_SUITE/SCANALYZER.Like.audio/` — see that repo's DELIVERY page; the APK.audio root's `.github/workflows/scanalyzer.yml` runs its suites. `.apk.scripts/smoke.py` (root) checks only that HEAD is on origin — see [SMOKE.md](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md).
 
