@@ -2,11 +2,14 @@
 
 Ecosystem rules live in the APK.audio root's `Documentation/🏛Philosophy/` (Soft Apps laws in `Soft Apps/`).
 
+← [Wiki home](../README.md)
+
 | Principle | Kept by |
 |---|---|
-| **No second copy** (Soft Apps Law 3). This repository used to republish Scanalyzer files that were compiled only in the Scanalyzer; they drifted. It now holds only a pointer to the originals. | `README.md`; the copies were removed under LOOSE-capture-capture-document |
-
-The principles of the code itself are kept where the code is: `SCANALYZER_SUITE/SCANALYZER.Like.audio/` (its own wiki).
+| **No second copy** (Soft Apps Law 3). The repository holds a pointer to the originals, not the files. | `README.md`; the copies were removed under LOOSE-capture-capture-document |
+| **A manifest names only live endpoints.** No `topic` that nothing publishes. | `display.json` |
+| **The tile stays where people look.** The folder is a launcher alias with a `route`. | `display.json` `route` |
+| **The code keeps its own rules.** For this tool: The pass that lived here before was not recognition: it cut the page into connected blobs and named each one I, -, O, A or E from its aspect ratio and ink density, so "IO-AE" came back "IAAA-". | `SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs:3-5` |
 
 ## Where it falls short
-Nothing open in this repo. Soft Apps Law 1 (a folder is an entry point) is met the launcher-pointer way (PLAN-3415.01): `display.json` carries `"route": "#/scanalyzer"`, so the tile opens the OS window that runs the code rather than an empty folder. A manifest names only live endpoints — no `topic` nothing publishes.
+The `display.json` description names controls that the current Scanalyzer web app does not have. The route still opens a working window, but the window does not run this tool.

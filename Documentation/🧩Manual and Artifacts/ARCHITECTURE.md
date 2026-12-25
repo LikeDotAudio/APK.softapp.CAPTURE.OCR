@@ -1,20 +1,29 @@
 # Architecture — CAPTURE.OCR
 
-## Use
-There is nothing to build or run here. The functions this repository used to copy run inside the Scanalyzer:
+← [Wiki home](../README.md)
 
-| Was here | Lives at (under `PODS/POD.THIN/Softapps/`) | How it runs |
-|---|---|---|
-| `ocr.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs) | compiled into `apkaudio_graphics_suite` (`cargo build` / `cargo test` in `graphics_suite_rs`; server default `127.0.0.1:26303`) |
-| `ocr.ts` | `SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/src/ocr.ts` | retired — deleted with the legacy Web_Front shell (SCANALYZER.Like.audio 5532d3c; OCR lives in SPOG) |
-| `ocr_sidecar.py` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/ocr_sidecar.py`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/ocr_sidecar.py) | run as a batch CLI from `PROCESSORS.sidecar_tools/` |
+```
+Launch Pad tile (display.json, route #/scanalyzer)
+        |
+        v
+OS Scanalyzer window  (web app: no control for this tool today)
 
-## Files
+graphics_suite_rs (the tool code) ---> CLI · HTTP micro-API · bus worker
+```
+
+## Files here
 | File | What it is |
 |---|---|
-| `display.json` | Launcher pointer (Scanalyzer `1 · Scan`, stage 10): `"route": "#/scanalyzer"`, so the Launch Pad opens the OS Scanalyzer window (`OS/Window Manager/launch-app`) instead of this folder. No `topic`, `entry` or `app` — nothing here publishes or serves a page. |
-| `README.md` | The pointer. |
+| `display.json` | Launcher pointer. |
+| `README.md` | Where the code went. |
 
+## Where the code is (under `PODS/POD.THIN/Softapps/`)
+| Was here | Lives at |
+|---|---|
+| `ocr.rs` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/graphics_suite_rs/lib/ocr.rs) |
+| `ocr_sidecar.py` | [`SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/ocr_sidecar.py`](../../../../SCANALYZER_SUITE/SCANALYZER.Like.audio/PROCESSORS.sidecar_tools/ocr_sidecar.py) |
+
+Retired with no successor file: `ocr.ts`. SCANALYZER commit `5532d3c` deleted the old web code on 2026-11-01.
 
 ## End state (decided 2026-10-30)
-This repo stays as a **launcher alias**: one `display.json` with a `route` into the OS Scanalyzer window, plus this wiki. It is not archived — the tile keeps its place in Scanalyzer `1 · Scan` and the history of the retired copies stays reachable. No other repo links to this folder's path (Scanalyzer's `01_CAPTURES` symlink was removed 2026-10-30, SCANALYZER 1dc4f43).
+This repository stays as a launcher alias. It is not archived.
