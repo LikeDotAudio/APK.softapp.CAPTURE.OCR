@@ -16,9 +16,9 @@ The first table is kept by this repository. The other tables are kept by `SCANAL
 ## Command line
 | Subcommand | Arguments | Kept by |
 |---|---|---|
-| `ocr` | `apkaudio_graphics_suite ocr --image <file> [--psm 0-13] [--whitelist <characters>]` | `lib/main.rs:46-113` |
+| `ocr` | `apkaudio_graphics_suite ocr --image <file> [--psm 0-13] [--whitelist <characters>]` | `lib/main.rs:73` |
 
-## HTTP (server default `127.0.0.1:26303`, `lib/main.rs:55-61`)
+## HTTP (server default `127.0.0.1:26303`, `lib/main.rs:50-53`)
 | Route | Body | Reply | Kept by |
 |---|---|---|---|
 | `POST /api/ocr[?psm=&whitelist=]` | image bytes | `OcrResult` JSON | `lib/server.rs:125` |
@@ -41,5 +41,37 @@ The server sends `Access-Control-Allow-Origin: *` (`lib/server.rs:65-69`) and ch
 |---|---|---|
 | `OcrResult` | `extracted_text`, `line_count`, `word_count`, `detected_characters`, `word_regions` | `lib/ocr.rs:89` |
 | `OcrOptions` | `psm`, `whitelist` (at most 512 characters) | `lib/ocr.rs:100-109` |
-| Environment | `APK_OCR_TESSERACT` (default `tesseract`), `APK_OCR_LANG` (default `eng`), `TESSDATA_PREFIX` | `lib/ocr.rs:141-145` |
+| Environment | `APK_OCR_TESSERACT` (default `tesseract`), `APK_OCR_LANG` (default `eng`), `TESSDATA_PREFIX` | `lib/ocr.rs:141-152` |
 | Empty reading | `extracted_text` is `No OCR text detected` | `lib/ocr.rs:57` |
+
+## Server options and limits
+
+| Item | Value | Kept by |
+|---|---|---|
+| `serve` options | `--static-dir`, `--scan-root` (required), `--inventory` (optional), `-h` host, `-p` port | `lib/main.rs:47-64` |
+| Request body | read with no size limit; an image is decoded with no size limit | `lib/server.rs:80-82` |
+| Exported functions | `ocr_options_from_url`: an unknown key is an error (`lib/server.rs:344-357`) | |
+
+## OCR rules
+
+| Rule | Kept by |
+|---|---|
+| `psm` is 0-13; a whitelist is not empty and holds no control character | `lib/ocr.rs:115-133` |
+| Over HTTP, bad options or a bad image give 400; an engine error gives 500 | `lib/server.rs:123-137` |
+| Tesseract runs as `stdin stdout -l <lang> --psm <n>`, with `hocr_char_boxes=1` and output `tsv makebox hocr` | `lib/ocr.rs:183-198` |
+| `OcrCharacterMatch` and `OcrWordRegion` types | `lib/ocr.rs:65`, `:77` |
+
+## Worker settings and container
+
+| Item | Value | Kept by |
+|---|---|---|
+| Retained topics | `.../graphics_suite/config` and `.../graphics_suite/incoming/api` | plugin runner, `SRC/config.ini` |
+| `config.ini` `[graphics_suite]` | `raise` (`compose`), `enabled`, `max_job_bytes`, `max_side_px`, `max_result_bytes` | `SRC/config.ini` |
+| `tool` value in a reply | `SCANALYZER.Like.audio/graphics_suite_rs` | `SRC/src/lib.rs:38` |
+| Telemetry | `GET /status`, `GET /telemetry` on `127.0.0.1:8231`; `APK_TELEMETRY_PORT` moves it, 0 turns it off | `SRC/agent.toml` |
+| Container | `Worker-GRAPHICS_SUITE`; no published port | `Docker/docker-compose.yml` |
+| Environment | `APK_POD`, `MQTT_HOST`, `MQTT_PORT` (from `APK_WORKER_MQTT_HOST` / `_PORT`), `APK_MQTT_USERNAME`, `APK_MQTT_PASSWORD`, `APK_NODE`, `APK_IMAGE_REV` | `Docker/docker-compose.yml` |
+
+## Audit coverage
+
+Read in full: `README.md` and `display.json` of this repository; `lib/main.rs` and `lib/server.rs` of `graphics_suite_rs`. Read in part (the cited items only): `lib/ocr.rs`, `SRC/src/lib.rs` (lines 1-330), `SRC/config.ini`, `SRC/agent.toml`, the compose file. Not read: the licence and the other files of the Scanalyzer. Nothing was built or run.
